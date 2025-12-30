@@ -10,4 +10,4 @@ class Comment(models.Model):
     created_at = models.DateField(auto_now_add = True)
 
     def __str__(self):
-        return f"Comment by {self.user_id.username} on {self.blog_id.slug} blog"
+        return f"Comment by {self.user.username} on {self.blog.slug} blog"
