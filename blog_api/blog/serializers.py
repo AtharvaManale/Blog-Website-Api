@@ -1,7 +1,6 @@
 from rest_framework import serializers
 from blog.models import Blog
 
-
 class BlogListSerializer(serializers.ModelSerializer):
     author = serializers.CharField(source='author.username', read_only=True)
 

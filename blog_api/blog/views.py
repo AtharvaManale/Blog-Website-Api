@@ -3,6 +3,8 @@ from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from .serializers import BlogListSerializer, BlogSerializer, CreateBlogSerializer
 from blog.models import Blog
+from comment.models import Comment
+from comment.serializers import CommentListSerializer
 from django.shortcuts import get_object_or_404
 
 @api_view(['GET'])
@@ -16,8 +18,11 @@ def home_view(request):
 def blog_view(request, slug):
     blog = get_object_or_404(Blog, slug = slug)
     serializer = BlogSerializer(blog)
+    comments = Comment.objects.filter(blog = blog).order_by('created_at')
+    comments_serializer = CommentListSerializer(comments, many = True)
 
-    return Response(serializer.data,
+    return Response({"blog" : serializer.data,
+                    "comments" : comments_serializer.data},
                     status = status.HTTP_200_OK)
 
 @api_view(['GET'])
@@ -31,7 +36,8 @@ def ownedblog_view(request):
 @api_view(['POST'])
 def createblog_view(request):
     serializer = CreateBlogSerializer(data = request.data)
-    serializer.save(author_id = request.user)
+    serializer.is_valid(raise_exception=True)
+    serializer.save(author = request.user)
 
     return Response({'message':'Created Blog Successfully',
                      'blog': serializer.data},
@@ -46,6 +52,7 @@ def updateblog_view(request, slug):
                         status = status.HTTP_403_FORBIDDEN)
 
     serializer = CreateBlogSerializer(blog, data = request.data, partial = True)
+    serializer.is_valid(raise_exception=True)
     serializer.save()
 
     return Response({'message': 'Blog Updated Successfully',
