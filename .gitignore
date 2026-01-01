@@ -1,0 +1,4 @@
+.drf
+.vscode
+__pycache__/
+migrations

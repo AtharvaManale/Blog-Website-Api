@@ -6,7 +6,7 @@ class BlogListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Blog
-        fields  = ['id', 'title', 'tag', 'created_at', 'author']
+        fields  = ['id', 'title', 'tag', 'created_at', 'author', 'slug']
     
 class BlogSerializer(serializers.ModelSerializer):
     author = serializers.CharField(source='author.username', read_only=True)

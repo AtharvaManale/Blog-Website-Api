@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view
 from rest_framework import status
 from rest_framework.response import Response
 from comment.models import Comment
-from serializers import CommentListSerializer, CommentSerializer
+from comment.serializers import CommentListSerializer, CommentSerializer
 from blog.models import Blog
 from django.shortcuts import get_object_or_404
 
@@ -37,7 +37,7 @@ def createComment_View(request, slug):
 
 @api_view(['DELETE'])
 def deletecomment_view(request, id):
-    comment = get_object_or_404(id = id)
+    comment = get_object_or_404(Comment, id = id)
 
     if request.user != comment.user:
         return Response({"error" : "Only the person who commented can delete"},
