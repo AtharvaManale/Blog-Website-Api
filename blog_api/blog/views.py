@@ -6,13 +6,16 @@ from blog.models import Blog
 from comment.models import Comment
 from comment.serializers import CommentListSerializer
 from django.shortcuts import get_object_or_404
+from blog.pagination import BlogPagination
 
 @api_view(['GET'])
 def home_view(request):
     blogs = Blog.objects.all().order_by('created_at')
-    serialzer = BlogListSerializer(blogs, many = True)
+    paginator = BlogPagination()
+    paginated_blogs = paginator.paginate_queryset(blogs, request)
+    serialzer = BlogListSerializer(paginated_blogs, many = True)
 
-    return Response(serialzer.data)
+    return paginator.get_paginated_response(serialzer.data)
 
 @api_view(['GET'])
 def blog_view(request, slug):
@@ -28,10 +31,11 @@ def blog_view(request, slug):
 @api_view(['GET'])
 def ownedblog_view(request):
     blogs = Blog.objects.filter(author_id = request.user).order_by('created_at')
-    serializer = BlogListSerializer(blogs, many = True)
+    paginator = BlogPagination()
+    paginated_blogs = paginator.paginate_queryset(blogs, request)
+    serializer = BlogListSerializer(paginated_blogs, many = True)
 
-    return Response(serializer.data,
-                    status = status.HTTP_200_OK)
+    return paginator.get_paginated_response(serializer.data)
 
 @api_view(['POST'])
 def createblog_view(request):

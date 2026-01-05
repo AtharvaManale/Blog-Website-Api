@@ -1,10 +1,13 @@
-## Blog Site Api
-Created a RestFull api for Blog site with **Django RestFramework**.
+# Blog Site Api
+
+## Overview
+A production-style RESTful API for a multi-user blogging platform, built using **Django Rest Framework**.
+The API supports authentication, authorization, blog ownership enforcement, and user-generated comments.
 
 - User should create an account  to access all features of api(registrarion)
 - Login is required and it works with JWT tokens (access and refresh tokens)
 - Home api will show all blogs present(created by all users).
-- OwnedBlog api will show logged in users blogs only(created by you) where you can Create, Update and Delete blogs(only authors or owners are allowed to make changes).
+- OwnedBlog api will show logged in users blogs only(created by user) where user can Create, Update and Delete blogs(only authors or owners are allowed to make changes).
 - Comments api will show comments on a particular blog, all comments made by the logged in user and also can Create and Delete comments.
 
 ---
@@ -122,9 +125,17 @@ comments/id/
 
 ---
 
+## Authentication & Authorization
+
+**JWT-based authentication using SimpleJWT**.
+Access control ensures that only blog authors or comment owners can modify or delete their respective resources.
+
+## Pagination
+
+Implemented pagination for fetching blogs, comments as instead of fetching entire queryset server sends queryset in set of given page size as a page along with next, previous page address, count of objects in entire queryset and final result which includes data. This will reduce load on servers as at every request they will just send a single page instead of entire queryset.
 
 ## Learning Path 
-Crafted this project jsut to implement my learnings, I will improving this project in future by adding new techs like pagination, rate limiting or may be new features like a chat room for two users via (websockets). I will be continuing my learning path to be an API developer and an ML Engineer, all pull requests and commits are accepted pleae review project and notify me the bugs and loopholes.
+Crafted this project jsut to implement my learnings, I will be improving this project in future by adding new techs like cache for better and fast data fetch, rate limiting or may be new features like a chat room for two users via (websockets). I will be continuing my learning path to be an API developer and an ML Engineer, all pull requests and commits are accepted pleae review project and notify me the bugs and loopholes.
 
 ### Author
 Atharva Manale aka Apex Levo
