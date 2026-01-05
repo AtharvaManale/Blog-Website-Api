@@ -92,13 +92,13 @@ blogs/slug/
 - User can access full blog content also comments available on that particular blog.
 
 ```bash
-blogs/slug/
+blogs/slug/update/
 ```
 - HTTP Methods = ['PUT','PATCH']
 - User can Update there existing blogs but only the authors are allowed to make changes to there blogs.
 
 ```bash
-blogs/slug/
+blogs/slug/delete/
 ```
 - HTTP Methods = ['DELETE']
 - User can Delete there existing blogs here too ownership will be checked.

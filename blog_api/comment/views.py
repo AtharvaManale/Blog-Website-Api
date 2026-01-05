@@ -5,23 +5,26 @@ from comment.models import Comment
 from comment.serializers import CommentListSerializer, CommentSerializer
 from blog.models import Blog
 from django.shortcuts import get_object_or_404
+from comment.pagination import CommentPagination
 
 @api_view(['GET'])
 def comments_view(request):
     comments = Comment.objects.filter(user = request.user).order_by('created_at')
-    serializer = CommentListSerializer(comments, many = True)
+    paginator = CommentPagination()
+    paginated_comments = paginator.paginate_queryset(comments, request)
+    serializer = CommentListSerializer(paginated_comments, many = True)
 
-    return Response({'comments': serializer.data},
-                    status = status.HTTP_200_OK)
+    return paginator.get_paginated_response(serializer.data)
 
 @api_view(['GET'])
 def blogcomments_view(request, slug):
-    blog = get_object_or_404(slug = slug)
+    blog = get_object_or_404(Blog, slug = slug)
     comments = Comment.objects.filter(blog = blog)
-    serializer = CommentListSerializer(comments, many = True)
+    paginator = CommentPagination()
+    paginated_comments = paginator.paginate_queryset(comments, request)
+    serializer = CommentListSerializer(paginated_comments, many = True)
 
-    return Response({"Comments" : serializer.data},
-                    status = status.HTTP_200_OK)
+    return paginator.get_paginated_response(serializer.data)
 
 @api_view(['POST'])
 def createComment_View(request, slug):
